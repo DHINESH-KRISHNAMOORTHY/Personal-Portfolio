@@ -7,7 +7,7 @@ const timeline = [
     title: "PY-EXPO 2026 — Special Appreciation Award",
     org: "National-level project expo",
     kind: "Achievement",
-    body: "Received special appreciation for an exhibited project — recognised for engineering quality and practical problem-solving among competing teams.",
+    body: "FarmIO received Special Appreciation at PY-EXPO 2026. Team Pixel Perfectors was recognized under award code PY057 and received a ₹1,000 prize.",
   },
   {
     period: "2026",
@@ -24,11 +24,11 @@ const timeline = [
     body: "Building ATLAS AI (multi-agent teamwork platform), Silent Churn Detection Agent (ML + LLM risk analysis), CreatorOps AI and Local Lead Finder — spanning agent orchestration, RAG, machine learning and n8n workflow automation.",
   },
   {
-    period: "2022 — 2026",
-    title: "B.E. Computer Science Engineering — AI & ML",
-    org: "Undergraduate degree",
+    period: "2025 — 2029 (expected)",
+    title: "B.E. Computer Science & Engineering (AI & ML)",
+    org: "KGiSL Institute of Technology · Coimbatore, Tamil Nadu, India",
     kind: "Education",
-    body: "Formal foundation across data structures, algorithms, databases, machine learning and deep learning — applied directly across every project in this portfolio, including CampusCare AI.",
+    body: "Current CGPA: 6.74/10. Coursework: Foundations of Data Science, Data Structures & Algorithms (in progress), Discrete Mathematics, Object-Oriented Programming, and Digital Principles & Computer Organization.",
   },
 ];
 

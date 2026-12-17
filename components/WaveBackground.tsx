@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
 /**
- * Global 3D background — a light particle-wave field (video reference):
- * a black canvas with a glowing silver-white wave grid rolling toward the
+ * Global 3D background — a restrained orange particle-wave field:
+ * a black canvas with a restrained orange wave grid rolling toward the
  * viewer, fading into the dark with distance.
  *
  * Built with raw Three.js (no per-frame React work, single rAF loop).
@@ -15,9 +15,9 @@ import * as THREE from "three";
  * when WebGL is unavailable.
  */
 
-const NEAR_LIGHT = new THREE.Color("#c8cedf"); // light silver-blue base
-const CREST = new THREE.Color("#f4f6fb"); // near-white crests
-const DEEP = new THREE.Color("#22242f"); // dim far edge
+const NEAR_LIGHT = new THREE.Color("#fb923c"); // warm orange base
+const CREST = new THREE.Color("#ff9f43"); // controlled orange crests
+const DEEP = new THREE.Color("#3b1d0d"); // dim burnt-orange far edge
 const INK = new THREE.Color("#06060a");
 
 interface WaveBackgroundProps {
@@ -85,9 +85,9 @@ export default function WaveBackground({ className = "" }: WaveBackgroundProps) 
         const u = c / (COLS - 1);
         const edgeFade = 1 - Math.pow(Math.abs(u - 0.5) * 2, 1.6) * 0.85;
         const t = 0.28 + 0.72 * edgeFade;
-        baseCol[i * 3] = (DEEP.r + (NEAR_LIGHT.r - DEEP.r) * t) * 0.9;
-        baseCol[i * 3 + 1] = (DEEP.g + (NEAR_LIGHT.g - DEEP.r * 0) * t) * 0.9;
-        baseCol[i * 3 + 2] = (DEEP.b + (NEAR_LIGHT.b - DEEP.b) * t) * 0.9;
+        baseCol[i * 3] = (DEEP.r + (NEAR_LIGHT.r - DEEP.r) * t) * 0.72;
+        baseCol[i * 3 + 1] = (DEEP.g + (NEAR_LIGHT.g - DEEP.g) * t) * 0.72;
+        baseCol[i * 3 + 2] = (DEEP.b + (NEAR_LIGHT.b - DEEP.b) * t) * 0.72;
       }
     }
 
@@ -110,12 +110,12 @@ export default function WaveBackground({ className = "" }: WaveBackgroundProps) 
           pts[i * 3 + 2] = z;
           heights[i] = y;
 
-          // colour: crests glow brighter
+          // Crests gain a restrained orange highlight instead of white bloom.
           const h01 = Math.max(0, Math.min(1, (y + 1.15) / 2.3));
-          const glow = h01 * h01;
-          ptsCol[i * 3] = baseCol[i * 3] + (CREST.r - NEAR_LIGHT.r) * glow * 0.9;
-          ptsCol[i * 3 + 1] = baseCol[i * 3 + 1] + (CREST.g - NEAR_LIGHT.g) * glow * 0.9;
-          ptsCol[i * 3 + 2] = baseCol[i * 3 + 2] + (CREST.b - NEAR_LIGHT.b) * glow * 0.9;
+          const glow = h01 * h01 * 0.38;
+          ptsCol[i * 3] = baseCol[i * 3] + (CREST.r - NEAR_LIGHT.r) * glow;
+          ptsCol[i * 3 + 1] = baseCol[i * 3 + 1] + (CREST.g - NEAR_LIGHT.g) * glow;
+          ptsCol[i * 3 + 2] = baseCol[i * 3 + 2] + (CREST.b - NEAR_LIGHT.b) * glow;
         }
       }
     };
@@ -129,7 +129,7 @@ export default function WaveBackground({ className = "" }: WaveBackgroundProps) 
       size: isMobile ? 0.11 : 0.085,
       vertexColors: true,
       transparent: true,
-      opacity: 0.95,
+      opacity: 0.62,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
       sizeAttenuation: true,
@@ -175,7 +175,7 @@ export default function WaveBackground({ className = "" }: WaveBackgroundProps) 
     const lineMat = new THREE.LineBasicMaterial({
       vertexColors: true,
       transparent: true,
-      opacity: 0.34,
+      opacity: 0.18,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -197,10 +197,10 @@ export default function WaveBackground({ className = "" }: WaveBackgroundProps) 
     const dustGeo = new THREE.BufferGeometry();
     dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
     const dustMat = new THREE.PointsMaterial({
-      color: 0xb9c0d4,
+      color: 0xf97316,
       size: 0.09,
       transparent: true,
-      opacity: 0.5,
+      opacity: 0.28,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -239,7 +239,7 @@ export default function WaveBackground({ className = "" }: WaveBackgroundProps) 
       lineGeo.getAttribute("position").needsUpdate = true;
       lineGeo.getAttribute("color").needsUpdate = true;
 
-      dustMat.opacity = 0.42 + Math.sin(t * 0.6) * 0.12;
+      dustMat.opacity = 0.24 + Math.sin(t * 0.6) * 0.06;
       for (let i = 0; i < DUST; i++) {
         const ph = dustPhase[i];
         dustAttr.setXYZ(

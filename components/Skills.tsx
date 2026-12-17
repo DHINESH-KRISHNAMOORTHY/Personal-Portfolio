@@ -28,7 +28,7 @@ export default function Skills() {
                   <span className="h-1.5 w-1.5 rounded-full bg-ember/70 transition-all duration-300 group-hover:scale-150 group-hover:shadow-[0_0_12px_2px_rgba(255,101,0,0.6)]" aria-hidden="true" />
                 </div>
                 <h3 className="mt-3 font-display text-[14.5px] font-bold uppercase tracking-[0.07em] text-snow">{group.title}</h3>
-                <p className="mt-1.5 text-xs text-fog/80">{group.caption}</p>
+                <p className="mt-1.5 text-xs text-fog/90">{group.caption}</p>
 
                 <ul className="mt-5 flex flex-1 flex-col gap-2.5">
                   {group.skills.map((skill) => (
@@ -48,7 +48,7 @@ export default function Skills() {
                         <p className="text-sm font-medium text-mist transition-colors group-hover/item:text-snow">
                           {skill.name}
                         </p>
-                        <p className="mt-0.5 text-[11.5px] leading-snug text-fog/75">{skill.note}</p>
+                        <p className="mt-0.5 text-[11.5px] leading-snug text-fog/90">{skill.note}</p>
                       </div>
                     </li>
                   ))}

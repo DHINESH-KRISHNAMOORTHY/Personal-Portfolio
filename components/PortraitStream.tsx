@@ -16,9 +16,9 @@ import * as THREE from "three";
  * unmount, static frame for reduced motion, CSS fallback without WebGL.
  */
 
-const LIGHT = new THREE.Color("#d9dde9"); // light core strands
-const MID = new THREE.Color("#a9afc4"); // mid silver-blue
-const EDGE = new THREE.Color("#3c3f52"); // dim edges
+const LIGHT = new THREE.Color("#ff9f43"); // warm orange core strands
+const MID = new THREE.Color("#f97316"); // deeper orange strands
+const EDGE = new THREE.Color("#49200e"); // dim burnt-orange edges
 
 interface PortraitStreamProps {
   className?: string;
@@ -120,7 +120,7 @@ export default function PortraitStream({ className = "" }: PortraitStreamProps) 
       size: 0.045,
       vertexColors: true,
       transparent: true,
-      opacity: 0.9,
+      opacity: 0.62,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
       sizeAttenuation: true,
@@ -154,7 +154,7 @@ export default function PortraitStream({ className = "" }: PortraitStreamProps) 
     const lineMat = new THREE.LineBasicMaterial({
       vertexColors: true,
       transparent: true,
-      opacity: 0.5,
+      opacity: 0.3,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -183,8 +183,8 @@ export default function PortraitStream({ className = "" }: PortraitStreamProps) 
       pivot.add(ring);
     };
 
-    makeRing(1.85, 2.7, 0xe3e7f2, 0.28, Math.PI / 2 + 0.42, 0.1);  // wide light orbit
-    makeRing(1.45, 2.15, 0x8a8aa8, 0.16, Math.PI / 2 - 0.35, -0.16); // fainter grey companion
+    makeRing(1.85, 2.7, 0xfb923c, 0.18, Math.PI / 2 + 0.42, 0.1);  // wide orange orbit
+    makeRing(1.45, 2.15, 0xc2410c, 0.1, Math.PI / 2 - 0.35, -0.16); // dim companion orbit
 
     /* ---------- sparse drifting motes ---------- */
     const MOTES = isSmall ? 60 : 100;
@@ -202,10 +202,10 @@ export default function PortraitStream({ className = "" }: PortraitStreamProps) 
     const moteGeo = new THREE.BufferGeometry();
     moteGeo.setAttribute("position", new THREE.BufferAttribute(motePos, 3));
     const moteMat = new THREE.PointsMaterial({
-      color: 0xcdd2e0,
+      color: 0xfb923c,
       size: 0.05,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.34,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -256,7 +256,7 @@ export default function PortraitStream({ className = "" }: PortraitStreamProps) 
       rings[0].rotation.z = 0.1 + Math.sin(t * 0.1) * 0.08;
       rings[1].rotation.z = -0.16 + Math.cos(t * 0.12) * 0.08;
 
-      moteMat.opacity = 0.45 + Math.sin(t * 0.7) * 0.15;
+      moteMat.opacity = 0.3 + Math.sin(t * 0.7) * 0.08;
       for (let i = 0; i < MOTES; i++) {
         const ph = motePhase[i];
         moteAttr.setXYZ(

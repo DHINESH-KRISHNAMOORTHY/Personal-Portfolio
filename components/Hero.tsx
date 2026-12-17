@@ -73,6 +73,9 @@ export default function Hero() {
               <a href={site.resume} download className="btn btn-ghost">
                 <DownloadIcon className="h-4 w-4" /> Download Resume
               </a>
+              <a href={site.resume} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                View Resume
+              </a>
               <a href="#contact" className="btn btn-ghost">
                 <MailIcon className="h-4 w-4" /> Contact Me
               </a>
@@ -130,7 +133,7 @@ export default function Hero() {
 
             {/* soft ambient light glow that seats the portrait above the 3D layer */}
             <div
-              className="absolute -inset-8 z-[5] rounded-[36px] bg-[radial-gradient(closest-side,rgba(198,206,232,0.13),transparent_75%)] blur-2xl"
+              className="absolute -inset-8 z-[5] rounded-[36px] bg-[radial-gradient(closest-side,rgba(249,115,22,0.1),transparent_75%)] blur-2xl"
               aria-hidden="true"
             />
 

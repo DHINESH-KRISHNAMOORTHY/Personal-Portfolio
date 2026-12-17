@@ -2,13 +2,13 @@ import { site, nav } from "@/lib/site";
 import Image from "next/image";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
 
-export default function Footer() {
+export default function Footer({ isConversationPage = false }: { isConversationPage?: boolean }) {
   return (
     <footer className="border-t border-line bg-ink-2/60">
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div>
-            <a href="#home" className="flex items-center gap-3">
+            <a href={isConversationPage ? "/" : "#home"} className="flex items-center gap-3">
               <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full ring-1 ring-white/10">
                 <Image
                   src="/images/logo.webp"
@@ -29,7 +29,7 @@ export default function Footer() {
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {nav.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="font-mono text-[11px] uppercase tracking-[0.12em] text-fog transition-colors hover:text-amber">
+                  <a href={isConversationPage ? `/${item.href}` : item.href} className="font-mono text-[11px] uppercase tracking-[0.12em] text-fog transition-colors hover:text-amber">
                     {item.label}
                   </a>
                 </li>
@@ -54,10 +54,10 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 sm:flex-row sm:items-center">
-          <p className="text-xs text-fog/70">
+          <p className="text-xs text-fog/80">
             © 2026 {site.name} · {site.brand}. All rights reserved.
           </p>
-          <p className="font-mono text-[11px] text-fog/60">
+          <p className="font-mono text-[11px] text-fog/80">
             Designed &amp; engineered with intent — Next.js · Tailwind CSS
           </p>
         </div>

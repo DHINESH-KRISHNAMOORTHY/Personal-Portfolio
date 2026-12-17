@@ -2,6 +2,7 @@ import { projects, statusStyles } from "@/lib/projects";
 import { techMarquee } from "@/lib/skills";
 import Reveal from "./Reveal";
 import { ArrowRightIcon } from "./icons";
+import Link from "next/link";
 
 /**
  * About — terminal-style redesign (video reference).
@@ -87,10 +88,10 @@ export default function About() {
                     View Full Projects
                     <ArrowRightIcon className="h-4 w-4" />
                   </a>
-                  <a href="#contact" className="alink">
+                  <Link href="/conversation" className="alink">
                     Start a Conversation
                     <ArrowRightIcon className="h-3.5 w-3.5" />
-                  </a>
+                  </Link>
                 </div>
               </Reveal>
             </div>
@@ -161,7 +162,7 @@ export default function About() {
                   </a>
                 ))}
               </div>
-              <p className="mt-4 text-right font-mono text-[11px] tracking-wide text-fog/70">
+              <p className="mt-4 text-right font-mono text-[11px] tracking-wide text-fog/80">
                 full case studies live in the Projects section
               </p>
             </Reveal>

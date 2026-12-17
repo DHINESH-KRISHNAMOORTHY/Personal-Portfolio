@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 import Image from "next/image";
 import { nav, site } from "@/lib/site";
 import { MenuIcon, CloseIcon } from "./icons";
@@ -15,6 +17,8 @@ interface NavbarProps {
  * the HomeClient router intercepts to show only the selected section.
  */
 export default function Navbar({ active }: NavbarProps) {
+  const pathname = usePathname();
+  const onConversationPage = pathname === "/conversation";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -66,7 +70,7 @@ export default function Navbar({ active }: NavbarProps) {
         }`}
       >
         <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8" aria-label="Main navigation">
-        <a href="#home" className="group flex items-center gap-3">
+        <a href={onConversationPage ? "/" : "#home"} className="group flex items-center gap-3">
           <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full ring-1 ring-white/10 transition-shadow duration-300 group-hover:ring-amber/60 group-hover:shadow-[0_0_18px_-2px_rgba(255,101,0,0.55)]">
             <Image
               src="/images/logo.webp"
@@ -91,7 +95,7 @@ export default function Navbar({ active }: NavbarProps) {
             return (
               <li key={item.href}>
                 <a
-                  href={item.href}
+                  href={onConversationPage ? `/${item.href}` : item.href}
                   aria-current={isActive ? "page" : undefined}
                   className={`relative rounded-lg px-3 py-2 font-mono text-[12px] font-medium uppercase tracking-[0.1em] transition-colors duration-300 ${
                     isActive ? "text-amber" : "text-mist hover:bg-white/5 hover:text-snow"
@@ -111,9 +115,9 @@ export default function Navbar({ active }: NavbarProps) {
         </ul>
 
         <div className="flex items-center gap-3">
-          <a href="#contact" className="btn btn-primary hidden !px-5 !py-2.5 !text-[13px] lg:inline-flex">
+          <Link href="/conversation" className="btn btn-primary hidden !px-5 !py-2.5 !text-[13px] lg:inline-flex">
             Hire Me
-          </a>
+          </Link>
           <button
             type="button"
             onClick={() => setOpen(!open)}
@@ -139,7 +143,7 @@ export default function Navbar({ active }: NavbarProps) {
             return (
               <li key={item.href} style={{ transitionDelay: `${i * 40}ms` }}>
                 <a
-                  href={item.href}
+                  href={onConversationPage ? `/${item.href}` : item.href}
                   onClick={closeMenu}
                   aria-current={isActive ? "page" : undefined}
                   className={`block rounded-xl px-4 py-3.5 font-display text-[15px] font-bold uppercase tracking-[0.08em] transition-colors hover:bg-white/5 hover:text-amber ${
@@ -153,9 +157,9 @@ export default function Navbar({ active }: NavbarProps) {
             );
           })}
           <li className="mt-4 px-4">
-            <a href="#contact" onClick={closeMenu} className="btn btn-primary w-full">
+            <Link href="/conversation" onClick={closeMenu} className="btn btn-primary w-full">
               Hire Me
-            </a>
+            </Link>
           </li>
         </ul>
       </div>

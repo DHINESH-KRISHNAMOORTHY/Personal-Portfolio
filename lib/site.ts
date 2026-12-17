@@ -1,8 +1,6 @@
 /**
  * Central site configuration.
  * ───────────────────────────
- * TODO (personalize): replace the placeholder GitHub / LinkedIn / email
- * values below with your real profile URLs and email address.
  */
 export const site = {
   name: "Dhinesh",
@@ -11,11 +9,23 @@ export const site = {
   headline: "Engineering Intelligence. Building What Comes Next.",
   subheadline:
     "I build intelligent AI systems, autonomous workflows, and software solutions that transform complex problems into practical products.",
-  email: "dhinesh@jayadevlabs.dev", // TODO: replace with your real email
-  github: "https://github.com/dhinesh", // TODO: replace with your GitHub profile
-  linkedin: "https://www.linkedin.com/in/dhinesh", // TODO: replace with your LinkedIn profile
-  resume: "/resume.pdf",
+  email: "futuredhin2007@gmail.com",
+  github: "https://github.com/DHINESH-KRISHNAMOORTHY",
+  linkedin: "https://www.linkedin.com/in/dhinesh-k-aa3b2036b",
+  // Update this central value if your public contact number changes.
+  mobileNumber: "+91 70105 38607" as string,
+  resume: "/resume/Dhinesh_Resume.pdf",
+  achievementImages: {
+    pyExpo: "/images/achievements/py-expo-2026-special-appreciation.webp",
+    // Replace this independent slot when the second achievement image is provided.
+    secondary: "" as string,
+  },
   location: "India · Open to remote & international collaboration",
+  codingProfiles: [
+    { name: "LeetCode", url: "https://leetcode.com/u/DHINESH_K_24/", icon: "leetcode" },
+    { name: "CodeChef", url: "https://www.codechef.com/users/dhinesh_2026", icon: "codechef" },
+    { name: "HackerRank", url: "https://www.hackerrank.com/profile/luckydhinesh2007", icon: "hackerrank" },
+  ],
 } as const;
 
 export const nav = [

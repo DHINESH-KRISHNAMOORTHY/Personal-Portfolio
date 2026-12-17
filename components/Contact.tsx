@@ -1,21 +1,26 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { site } from "@/lib/site";
 import Reveal from "./Reveal";
 import SectionHeading, { SplitChars } from "./SectionHeading";
 import { GitHubIcon, LinkedInIcon, MailIcon, DownloadIcon, SendIcon } from "./icons";
 
-type Status = "idle" | "invalid" | "sent";
+type Status = "idle" | "invalid" | "submitting" | "success" | "error";
 
 export default function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<Status>("idle");
+  const submissionId = useRef<string | null>(null);
+  const sending = useRef(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === "submitting" || sending.current) return;
     if (!name.trim() || !email.trim() || !message.trim()) {
       setStatus("invalid");
       return;
@@ -24,12 +29,39 @@ export default function Contact() {
       setStatus("invalid");
       return;
     }
-    // Compose the message in the visitor's email client — works out of the box,
-    // no third-party mail service required.
-    const subject = encodeURIComponent(`Portfolio contact — ${name}`);
-    const body = encodeURIComponent(`${message}\n\n— ${name}\n${email}`);
-    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
-    setStatus("sent");
+    setStatus("submitting");
+    sending.current = true;
+    submissionId.current ??= crypto.randomUUID();
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          website,
+          source: "contact_form",
+          submission_id: submissionId.current,
+        }),
+      });
+      const result = await response.json().catch(() => null) as { success?: boolean } | null;
+      if (response.ok && result?.success) {
+        setStatus("success");
+        setName("");
+        setEmail("");
+        setMessage("");
+        submissionId.current = null;
+      } else if ([400, 413, 415].includes(response.status)) {
+        setStatus("invalid");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    } finally {
+      sending.current = false;
+    }
   };
 
   return (
@@ -53,12 +85,12 @@ export default function Contact() {
               </h2>
               <p className="mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-fog sm:text-[16px]">
                 Agentic AI systems, automation pipelines, or a full product build —
-                if it's a problem worth engineering, I'd like to hear about it.
+                if it’s a problem worth engineering, I’d like to hear about it.
               </p>
               <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
-                <a href={`mailto:${site.email}`} className="btn btn-primary">
+                <Link href="/conversation" className="btn btn-primary">
                   <MailIcon className="h-4 w-4" /> Start a Conversation
-                </a>
+                </Link>
                 <a href={site.resume} download className="btn btn-ghost">
                   <DownloadIcon className="h-4 w-4" /> Download Resume
                 </a>
@@ -98,6 +130,23 @@ export default function Contact() {
                 </span>
               </a>
             </Reveal>
+
+            {site.mobileNumber && (
+              <Reveal delay={120}>
+                <a
+                  href={`tel:${site.mobileNumber.replace(/[^\d+]/g, "")}`}
+                  className="panel panel-hover group flex items-center gap-4 p-6"
+                >
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber/20 to-ember/20 text-xl text-amber" aria-hidden="true">☎</span>
+                  <span>
+                    <span className="block font-mono text-[10.5px] uppercase tracking-[0.18em] text-fog">Phone</span>
+                    <span className="mt-0.5 block text-[15px] font-medium text-snow transition-colors group-hover:text-amber">
+                      {site.mobileNumber}
+                    </span>
+                  </span>
+                </a>
+              </Reveal>
+            )}
 
             <Reveal delay={140}>
               <a
@@ -143,9 +192,14 @@ export default function Contact() {
                   <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-fog">Resume</p>
                   <p className="mt-1 text-[15px] font-medium text-snow">Full background & technical summary</p>
                 </div>
-                <a href={site.resume} download className="btn btn-primary !py-2.5 !text-[13px]">
-                  <DownloadIcon className="h-4 w-4" /> Download
-                </a>
+                <div className="flex flex-wrap gap-2">
+                  <a href={site.resume} target="_blank" rel="noopener noreferrer" className="btn btn-ghost !py-2.5 !text-[13px]">
+                    View PDF
+                  </a>
+                  <a href={site.resume} download className="btn btn-primary !py-2.5 !text-[13px]">
+                    <DownloadIcon className="h-4 w-4" /> Download
+                  </a>
+                </div>
               </div>
             </Reveal>
           </div>
@@ -153,9 +207,21 @@ export default function Contact() {
           {/* form */}
           <Reveal delay={160}>
             <form onSubmit={handleSubmit} className="panel h-full p-7 sm:p-8" noValidate>
+              <div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+                <label htmlFor="contact-website">Leave this field empty</label>
+                <input
+                  id="contact-website"
+                  type="text"
+                  name="website"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                  autoComplete="off"
+                  tabIndex={-1}
+                />
+              </div>
               <h3 className="font-display text-[15px] font-bold uppercase tracking-[0.08em] text-snow">Send a message</h3>
               <p className="mt-1.5 text-[13px] text-fog">
-                Opens your email client with the message pre-filled — nothing is stored on this site.
+                Your message is stored securely so I can follow up.
               </p>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -164,10 +230,11 @@ export default function Contact() {
                   <input
                     type="text"
                     value={name}
-                    onChange={(e) => { setName(e.target.value); setStatus("idle"); }}
+                    onChange={(e) => { setName(e.target.value); if (status !== "submitting") { setStatus("idle"); submissionId.current = null; } }}
+                    maxLength={100}
                     placeholder="Your name"
                     autoComplete="name"
-                    className="w-full rounded-xl border border-line bg-ink/70 px-4 py-3 text-sm text-snow placeholder:text-fog/50 transition-colors focus:border-amber/50 focus:outline-none"
+                    className="w-full rounded-xl border border-line bg-ink/70 px-4 py-3 text-sm text-snow placeholder:text-fog/75 transition-colors focus:border-amber/50 focus:outline-none"
                   />
                 </label>
                 <label className="block">
@@ -175,10 +242,11 @@ export default function Contact() {
                   <input
                     type="email"
                     value={email}
-                    onChange={(e) => { setEmail(e.target.value); setStatus("idle"); }}
+                    onChange={(e) => { setEmail(e.target.value); if (status !== "submitting") { setStatus("idle"); submissionId.current = null; } }}
+                    maxLength={254}
                     placeholder="you@company.com"
                     autoComplete="email"
-                    className="w-full rounded-xl border border-line bg-ink/70 px-4 py-3 text-sm text-snow placeholder:text-fog/50 transition-colors focus:border-amber/50 focus:outline-none"
+                    className="w-full rounded-xl border border-line bg-ink/70 px-4 py-3 text-sm text-snow placeholder:text-fog/75 transition-colors focus:border-amber/50 focus:outline-none"
                   />
                 </label>
               </div>
@@ -187,23 +255,29 @@ export default function Contact() {
                 <span className="mb-2 block font-mono text-[11px] uppercase tracking-[0.16em] text-fog">Message</span>
                 <textarea
                   value={message}
-                  onChange={(e) => { setMessage(e.target.value); setStatus("idle"); }}
+                  onChange={(e) => { setMessage(e.target.value); if (status !== "submitting") { setStatus("idle"); submissionId.current = null; } }}
                   placeholder="Tell me about the problem you're solving…"
                   rows={6}
-                  className="w-full resize-none rounded-xl border border-line bg-ink/70 px-4 py-3 text-sm leading-relaxed text-snow placeholder:text-fog/50 transition-colors focus:border-amber/50 focus:outline-none"
+                  maxLength={5000}
+                  className="w-full resize-none rounded-xl border border-line bg-ink/70 px-4 py-3 text-sm leading-relaxed text-snow placeholder:text-fog/75 transition-colors focus:border-amber/50 focus:outline-none"
                 />
               </label>
 
               <div className="mt-5 flex flex-wrap items-center gap-4">
-                <button type="submit" className="btn btn-primary">
-                  <SendIcon className="h-4 w-4" /> Send Message
+                <button type="submit" className="btn btn-primary" disabled={status === "submitting"}>
+                  <SendIcon className="h-4 w-4" /> {status === "submitting" ? "Sending…" : "Send Message"}
                 </button>
                 {status === "invalid" && (
-                  <p role="alert" className="text-[13px] text-ember">Please fill in all fields with a valid email.</p>
+                  <p role="alert" className="text-[13px] text-ember">Please check your details and try again.</p>
                 )}
-                {status === "sent" && (
+                {status === "success" && (
                   <p role="status" className="text-[13px] text-green-400">
-                    Your email client should now be open with the message ready to send.
+                    Your message has been received. Thank you for reaching out.
+                  </p>
+                )}
+                {status === "error" && (
+                  <p role="alert" className="text-[13px] text-ember">
+                    We couldn’t submit your message. Please try again.
                   </p>
                 )}
               </div>

@@ -1,8 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
+import { siLeetcode, siCodechef, siHackerrank } from "simple-icons";
+import { site } from "@/lib/site";
+
+const codingIcons = { leetcode: siLeetcode, codechef: siCodechef, hackerrank: siHackerrank };
 
 /* ---------- SVG primitives ---------- */
 
@@ -271,6 +276,57 @@ export default function Engineering() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal delay={160}>
+          <div className="mt-16">
+            <h3 className="font-display text-xl font-bold text-snow">Code. Practice. Improve.</h3>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-fog">Problem-solving profiles and practice history.</p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              {site.codingProfiles.map((profile) => {
+                const icon = codingIcons[profile.icon];
+                return (
+                  <a key={profile.name} href={profile.url} target="_blank" rel="noopener noreferrer"
+                    aria-label={`${profile.name} profile (opens in a new tab)`}
+                    className="panel panel-hover group flex items-center gap-4 p-5 transition-transform duration-300 hover:-translate-y-1">
+                    <svg className="h-7 w-7 shrink-0 text-amber" viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="currentColor" d={icon.path} />
+                    </svg>
+                    <span className="font-display text-sm font-bold text-snow">{profile.name}</span>
+                    <span className="ml-auto text-fog transition-colors group-hover:text-amber" aria-hidden="true">↗</span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal delay={200}>
+          <article className="panel mt-12 overflow-hidden p-6 sm:p-8">
+            <div className="grid items-center gap-7 md:grid-cols-[1fr_0.8fr]">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-amber">Recognition · 2026</p>
+                <h3 className="mt-2 font-display text-xl font-bold text-snow">FarmIO · PY-EXPO 2026</h3>
+                <p className="mt-3 text-sm leading-relaxed text-fog">
+                  Special Appreciation · Team Pixel Perfectors · Award PY057 · ₹1,000 prize
+                </p>
+                <a href={site.achievementImages.pyExpo}
+                  target="_blank" rel="noopener noreferrer"
+                  className="mt-5 inline-flex font-mono text-[11px] uppercase tracking-[0.14em] text-amber underline decoration-amber/40 underline-offset-4 hover:decoration-amber focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber">
+                  Open original photograph
+                </a>
+              </div>
+              <a href={site.achievementImages.pyExpo}
+                target="_blank" rel="noopener noreferrer"
+                aria-label="Open the original PY-EXPO 2026 Special Appreciation award photograph in a new tab"
+                className="mx-auto block w-full max-w-[320px] overflow-hidden rounded-xl border border-line bg-ink/70 p-2 transition-colors hover:border-amber/50">
+                <Image src={site.achievementImages.pyExpo}
+                  alt="PY-EXPO 2026 Special Appreciation award ticket for Team Pixel Perfectors, code PY057, with a ₹1,000 prize"
+                  width={900} height={1600} sizes="(max-width: 768px) 90vw, 320px"
+                  className="h-auto max-h-[440px] w-full rounded-lg object-contain" />
+              </a>
+            </div>
+          </article>
+        </Reveal>
       </div>
     </section>
   );
